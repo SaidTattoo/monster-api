@@ -1,0 +1,167 @@
+{
+  "common": {
+    "home": "Inicio",
+    "docs": "Docs",
+    "madeWith": "Hecho con",
+    "apiForDevelopers": "API de prueba para desarrolladores"
+  },
+    "home": {
+      "title": "Multiverse Creatures API",
+      "subtitle": "API pública de criaturas y hábitats de un multiverso.",
+      "subtitleHighlight": "Explora ecosistemas fantásticos y simula eventos que afectan a las poblaciones de criaturas.",
+      "viewDocs": "Ver Documentación",
+      "backendUrlTitle": "URL Base de la API",
+      "backendUrlDescription": "La API está disponible en línea en:",
+    "creaturesTitle": "Criaturas",
+    "creaturesDescription": "Descubre criaturas únicas de diferentes hábitats. Cada una tiene características como rareza, tamaño, temperamento y dieta.",
+    "habitatsTitle": "Hábitats",
+    "habitatsDescription": "Explora diversos hábitats con diferentes climas y regiones. Cada hábitat alberga múltiples especies de criaturas."
+  },
+  "docs": {
+    "title": "Documentación",
+    "subtitle": "Guía completa para explorar el multiverso de criaturas",
+    "introduction": {
+      "title": "Introducción",
+      "p1": "La Multiverse Creatures API es una API REST pública diseñada para explorar un multiverso de criaturas fantásticas y sus hábitats. Esta API está pensada como una herramienta educativa y de prueba, ideal para desarrolladores que quieren practicar el consumo de APIs REST, manejo de recursos relacionados y construcción de aplicaciones que trabajen con datos estructurados.",
+      "p2": "La API proporciona información sobre criaturas de diferentes hábitats, cada una con características únicas como rareza, tamaño, temperamento y su relación con el hábitat al que pertenecen. Los datos están organizados de forma simple y clara, facilitando su integración en proyectos de aprendizaje o demos.",
+      "p3": "No requiere autenticación y está diseñada para ser fácil de usar, con endpoints intuitivos y respuestas en formato JSON. Perfecta para proyectos de frontend, pruebas de integración o como base para aplicaciones más complejas."
+    },
+    "baseUrl": {
+      "title": "Base URL",
+      "description": "Todas las peticiones deben dirigirse a la siguiente URL base:"
+    },
+    "endpoints": {
+      "title": "Endpoints principales",
+      "description": "La API proporciona los siguientes endpoints para acceder a criaturas y hábitats:",
+      "creaturesList": "Lista todas las criaturas disponibles con información de su hábitat.",
+      "creatureDetail": "Obtiene el detalle de una criatura específica por su ID.",
+      "habitatsList": "Lista todos los hábitats disponibles.",
+      "habitatDetail": "Obtiene el detalle de un hábitat específico por su ID, incluyendo sus criaturas.",
+      "searchCreatures": "Búsqueda avanzada de criaturas con filtros y ordenación.",
+      "teamsList": "Lista todos los equipos (teams) disponibles con sus criaturas.",
+      "teamDetail": "Obtiene el detalle de un equipo específico por su ID, incluyendo sus criaturas y roles.",
+      "simulate": "Simula un evento como sequía o plaga y devuelve varios pasos de impacto en una timeline."
+    },
+    "teams": {
+      "title": "Teams (Equipos)",
+      "description": "Los Teams son grupos predefinidos de criaturas que trabajan juntas. Cada equipo tiene un nombre, una descripción opcional, un enfoque (focus) y una lista de criaturas asignadas con roles específicos.",
+      "useCase": "Los teams son útiles para prototipos de juegos, sistemas de decks, parties de aventuras, o cualquier aplicación que necesite agrupar criaturas en conjuntos funcionales. Cada criatura en un team puede tener un rol (scout, tank, support, dps, etc.) que define su función dentro del equipo."
+    },
+    "advancedSearch": {
+      "title": "Búsqueda Avanzada",
+      "description": "El endpoint GET /search/creatures permite realizar búsquedas avanzadas de criaturas con múltiples filtros opcionales. Todos los parámetros son opcionales y se pueden combinar para refinar los resultados. También soporta ordenación y paginación.",
+      "parameters": {
+        "title": "Parámetros de búsqueda",
+        "q": "Búsqueda parcial por nombre (case-insensitive)",
+        "rarity": "Lista separada por comas: common,rare,legendary",
+        "size": "Filtro por tamaño: tiny, small, medium, large",
+        "diet": "Filtro por dieta: herbivore, carnivore, omnivore",
+        "habitatSlug": "Filtro por slug del hábitat, ej: forest-aurora",
+        "sortBy": "Ordenar por: name, rarity, basePopulation",
+        "order": "Orden: asc (ascendente) o desc (descendente)",
+        "page": "Número de página (default: 1)",
+        "pageSize": "Tamaño de página (default: 10, máximo: 50)"
+      },
+      "examples": {
+        "title": "Ejemplos de uso",
+        "example1": "Buscar criaturas por nombre parcial:",
+        "example2": "Filtrar por rareza y hábitat:",
+        "example3": "Filtrar, ordenar y paginar:"
+      }
+    },
+    "responseSchema": {
+      "title": "Response Schema",
+      "description": "Ejemplos de las respuestas JSON que devuelve cada endpoint:",
+      "creaturesList": "GET /creatures",
+      "creatureDetail": "GET /creatures/:id",
+      "habitatsList": "GET /habitats",
+      "habitatDetail": "GET /habitats/:id",
+      "searchNote": "Nota: El endpoint /search/creatures usa el mismo esquema de respuesta que /creatures, pero con resultados filtrados y ordenados según los parámetros de búsqueda."
+    },
+    "quickstart": {
+      "title": "Quickstart",
+      "description": "La API está disponible en línea y lista para usar. No necesitas instalar ni configurar nada.",
+      "step1": {
+        "title": "Obtén la URL base de la API",
+        "description": "La API está disponible públicamente en la siguiente URL:"
+      },
+      "step2": {
+        "title": "Haz tu primera petición",
+        "description": "Prueba la API haciendo una petición GET a cualquiera de los endpoints disponibles. Por ejemplo, para obtener todas las criaturas:"
+      },
+      "step3": {
+        "title": "Explora los endpoints",
+        "description": "Usa el playground interactivo más abajo o consulta la documentación de endpoints para ver todas las opciones disponibles."
+      }
+    },
+    "commonErrors": {
+      "title": "Preguntas frecuentes",
+      "description": "Respuestas a preguntas comunes sobre el uso de la API.",
+      "error1": {
+        "question": "¿La API requiere autenticación?",
+        "solution": "No, la API es completamente pública y no requiere autenticación ni API keys. Puedes hacer peticiones directamente sin configuración adicional."
+      },
+      "error2": {
+        "question": "¿Hay límites de rate limiting?",
+        "solution": "La API está diseñada para uso educativo y de prueba. Por favor, usa la API de forma responsable y evita hacer peticiones excesivas que puedan afectar el rendimiento del servidor."
+      },
+      "error3": {
+        "question": "Recibo errores CORS al hacer peticiones desde el navegador",
+        "solution": "La API está configurada para permitir peticiones desde cualquier origen. Si encuentras problemas de CORS, verifica que:",
+        "solutionList1": "Estés usando la URL correcta de la API",
+        "solutionList2": "Tu navegador no esté bloqueando las peticiones",
+        "solutionList3": "No haya problemas de conectividad o el servidor esté temporalmente fuera de servicio"
+      },
+      "error4": {
+        "question": "El Playground muestra errores 404 o \"Creature not found\"",
+        "solution": "Verifica que estés usando IDs válidos. Puedes obtener la lista de criaturas o hábitats disponibles usando los endpoints GET /creatures o GET /habitats para ver los IDs correctos."
+      },
+      "error5": {
+        "question": "¿Puedo usar esta API en producción?",
+        "solution": "Esta API está diseñada principalmente para fines educativos y de prueba. No se recomienda su uso en aplicaciones de producción críticas, ya que no hay garantías de disponibilidad o soporte."
+      }
+    },
+    "playground": {
+      "title": "Playground Interactivo",
+      "description": "Prueba los endpoints en tiempo real directamente desde aquí. Selecciona un endpoint, ajusta los parámetros opcionales y ejecuta la petición para ver la respuesta en vivo.",
+      "endpoint": "Endpoint",
+      "optionalParams": "Parámetros opcionales",
+      "requiredParams": "Parámetros requeridos",
+      "searchHelp": "Este endpoint es para búsqueda avanzada. Todos los filtros son opcionales. Puedes combinarlos y también ordenar/paginar los resultados.",
+      "teamsHelp": "Los teams son grupos predefinidos de criaturas. Úsalos para explorar datos de estilo party o squad.",
+      "simulateHelp": "Este endpoint devuelve una timeline de simulación con múltiples pasos. Cada paso describe cómo el evento afecta a hábitats y criaturas a lo largo del tiempo.",
+      "rarity": "Rarity",
+      "habitatId": "Habitat ID",
+      "all": "Todas",
+      "runRequest": "Ejecutar Request",
+      "executing": "Ejecutando...",
+      "url": "URL:",
+      "response": "Respuesta",
+      "error": "Error",
+      "ensureBackend": "Prueba los endpoints de la API en tiempo real directamente desde aquí."
+    },
+    "examples": {
+      "title": "Ejemplos de uso",
+      "curl": {
+        "title": "Ejemplo con curl",
+        "description": "Puedes usar curl desde la terminal para hacer peticiones a la API:",
+        "getAllCreatures": "Obtener todas las criaturas:",
+        "getCreatureById": "Obtener una criatura por ID:",
+        "getAllHabitats": "Obtener todos los hábitats:",
+        "getHabitatById": "Obtener un hábitat por ID:",
+        "searchByName": "Buscar criaturas por nombre:",
+        "searchByFilters": "Buscar con múltiples filtros:",
+        "searchWithSort": "Buscar con filtros y ordenación:"
+      },
+      "fetch": {
+        "title": "Ejemplo con fetch (JavaScript/TypeScript)",
+        "description": "Usa fetch para consumir la API desde JavaScript o TypeScript:"
+      },
+      "python": {
+        "title": "Ejemplo con requests (Python)",
+        "description": "Usa la librería requests para consumir la API desde Python:"
+      }
+    }
+  }
+}
+

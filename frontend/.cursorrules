@@ -1,0 +1,123 @@
+# Frontend Cursor Rules – Multiverse Creatures API Docs
+
+## 🎯 Objetivo del frontend
+
+Este frontend es una **web de documentación y ejemplo** para la Multiverse Creatures API:
+
+- Landing page que explique:
+  - Qué es la API.
+  - Cómo se usa.
+  - Qué endpoints existen.
+
+- Getting Started:
+  - Ejemplos de requests (curl, fetch, axios).
+  - Enlaces a la base URL del backend.
+
+No es un panel de administración complejo ni un producto final masivo.
+
+---
+
+## 🧱 Stack y librerías
+
+- **Next.js 13/14+ (app router)**.
+- **TypeScript**.
+- **Tailwind CSS** para estilos.
+- `styles/globals.css` para estilos globales.
+
+NO migrar a CRA, Vite, Remix, etc. sin petición explícita del usuario.
+
+---
+
+## 📁 Estructura que se debe respetar
+
+- `app/layout.tsx`
+  - Define `<html lang="es">`.
+  - Aplica `globals.css`.
+  - Título y metadatos: `"Multiverse Creatures API"`.
+
+- `app/page.tsx`
+  - Landing principal:
+    - Nombre de la API.
+    - Descripción corta.
+    - Enlace a la página de documentación.
+
+- `app/docs/page.tsx` (o similar)
+  - Página de documentación:
+    - Base URL de la API (por ejemplo `http://localhost:4000`).
+    - Explicación de los endpoints principales (`/creatures`, `/habitats`, etc.).
+    - Ejemplos de código.
+
+- `components/`
+  - Componentes reutilizables:
+    - Navbar.
+    - Hero section.
+    - Cards de endpoints.
+    - Bloques de código (syntax highlighting si se desea).
+
+- `styles/globals.css`
+  - Importa Tailwind (`@tailwind base; @tailwind components; @tailwind utilities;`).
+  - Estilos globales simples.
+
+---
+
+## 🎨 Estilo UI/UX
+
+- Diseño simple, limpio, tipo landing de dev tools:
+  - Hero con título y subtítulo claros.
+  - Sección de “Getting Started”.
+  - Sección de “Endpoints principales”.
+- Tonos que encajen con la idea de multiverso / criaturas fantásticas:
+  - Colores tipo turquesa, morado, verde, etc. (pero no obligatorio).
+- Texto en español, código e identificadores en inglés.
+
+---
+
+## 📚 Contenido recomendado
+
+La documentación debe cubrir al menos:
+
+- Introducción:
+  - Qué es la Multiverse Creatures API.
+  - Cómo arrancar el backend (`npm install`, `npm run dev`, etc.).
+
+- Base URL:
+  - Ejemplo: `http://localhost:4000`.
+
+- Endpoints básicos:
+  - `GET /creatures`
+  - `GET /creatures/:id`
+  - `GET /habitats`
+  - `GET /habitats/:id`
+
+- Ejemplos:
+  - curl:
+    ```bash
+    curl http://localhost:4000/creatures
+    ```
+  - fetch en JavaScript:
+    ```ts
+    const res = await fetch("http://localhost:4000/creatures");
+    const data = await res.json();
+    ```
+
+- Opcional:
+  - Pequeño Playground que haga llamadas reales al backend (solo si tiene sentido).
+
+---
+
+## 🚫 Qué evitar en el frontend
+
+- No convertir esta web en un gran panel SPA con cientos de pantallas.
+- No añadir routing complejo innecesario.
+- No introducir frameworks adicionales masivos (Redux, Zustand, etc.) si no son necesarios.
+- No usar estilos sin Tailwind salvo casos puntuales (mantener consistencia).
+
+---
+
+## 🧭 Prioridad
+
+- Mantener el frontend como **documentación y demo** de la API.
+- Priorizar claridad, simplicidad y coherencia con el backend.
+- Si se proponen cambios grandes (por ejemplo, rediseños completos), deben mantener:
+  - El tema de multiverso/creatures.
+  - La estructura general de `app/layout.tsx`, `app/page.tsx`, `app/docs/page.tsx`.

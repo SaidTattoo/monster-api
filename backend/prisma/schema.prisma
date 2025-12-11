@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Habitat {
+  id           String            @id @default(cuid())
+  slug         String            @unique
+  name         String
+  climate      String
+  seed         String
+  currentStep  Int               @default(0)
+  creatures    Creature[]
+  populations  PopulationState[]
+  events       SimulationEvent[]
+}
+
+model Creature {
+  id                String       @id @default(cuid())
+  name              String
+  rarity            String
+  size              String
+  diet              String       // herbivore | carnivore | omnivore | energy
+  imageUrl          String       // URL path to creature image
+  habitatId         String
+  habitat           Habitat      @relation(fields: [habitatId], references: [id])
+  basePopulation    Int
+  predationPredator Predation[]  @relation("Predator")
+  predationPrey     Predation[]  @relation("Prey")
+  populations       PopulationState[]
+  teamCreatures     TeamCreature[]
+}
+
+model Predation {
+  id         String   @id @default(cuid())
+  predatorId String
+  preyId     String
+  predator   Creature @relation("Predator", fields: [predatorId], references: [id])
+  prey       Creature @relation("Prey", fields: [preyId], references: [id])
+}
+
+model PopulationState {
+  id         String   @id @default(cuid())
+  habitatId  String
+  creatureId String
+  step       Int
+  population Int
+
+  habitat    Habitat  @relation(fields: [habitatId], references: [id])
+  creature   Creature @relation(fields: [creatureId], references: [id])
+
+  @@unique([habitatId, creatureId, step])
+}
+
+model SimulationEvent {
+  id        String  @id @default(cuid())
+  habitatId String
+  step      Int
+  type      String   // drought | predator_invasion | plague | climate_shift
+  intensity Float    // 0.0 - 1.0
+
+  habitat   Habitat @relation(fields: [habitatId], references: [id])
+}
+
+model Team {
+  id          String         @id @default(cuid())
+  name        String
+  description String?
+  focus       String?        // ej: "exploration", "hunting", "defense"
+  creatures   TeamCreature[]
+}
+
+model TeamCreature {
+  id         String   @id @default(cuid())
+  teamId     String
+  creatureId String
+  role       String?  // ej: "scout", "tank", "support", "dps"
+  team       Team     @relation(fields: [teamId], references: [id])
+  creature   Creature @relation(fields: [creatureId], references: [id])
+}

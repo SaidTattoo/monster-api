@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fuente monoespaciada para código con ligaduras */
+@layer base {
+  code,
+  pre,
+  .font-mono,
+  code *,
+  pre * {
+    font-feature-settings: 'liga' 1, 'calt' 1, 'dlig' 1; /* Habilita ligaduras y calt */
+    font-variant-ligatures: common-ligatures contextual;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+:root {
+  --multiverse-cyan: #22d3ee;
+  --multiverse-purple: #a78bfa;
+  --multiverse-emerald: #34d399;
+  --multiverse-pink: #f472b6;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.05) 0%, transparent 50%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 25%, #0f172a 50%, #1e1b4b 75%, #0f172a 100%);
+  background-size: 100% 100%, 100% 100%, 200% 200%;
+  background-attachment: fixed;
+}
+
+/* Patrón de grid sutil */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+a {
+  @apply text-cyan-400 hover:text-cyan-300 transition-colors;
+}
+
+/* Efecto de texto con gradiente animado */
+@layer utilities {
+  .text-gradient-multiverse {
+    background: linear-gradient(90deg, #22d3ee, #a78bfa, #34d399, #22d3ee);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite;
+  }
+  
+  .border-glow-cyan {
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.3), inset 0 0 10px rgba(34, 211, 238, 0.1);
+  }
+  
+  .border-glow-purple {
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.3), inset 0 0 10px rgba(167, 139, 250, 0.1);
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "common": {
+    "home": "Home",
+    "docs": "Docs",
+    "madeWith": "Made with",
+    "apiForDevelopers": "Test API for developers"
+  },
+  "home": {
+    "title": "Multiverse Creatures API",
+    "subtitle": "Public API of creatures and habitats from a multiverse.",
+    "subtitleHighlight": "Explore fantastic ecosystems and simulate events that affect creature populations.",
+    "viewDocs": "View Documentation",
+      "backendUrlTitle": "API Base URL",
+      "backendUrlDescription": "The API is available online at:",
+    "creaturesTitle": "Creatures",
+    "creaturesDescription": "Discover unique creatures from different habitats. Each one has characteristics like rarity, size, temperament, and diet.",
+    "habitatsTitle": "Habitats",
+    "habitatsDescription": "Explore diverse habitats with different climates and regions. Each habitat hosts multiple species of creatures."
+  },
+  "docs": {
+    "title": "Documentation",
+    "subtitle": "Complete guide to explore the multiverse of creatures",
+    "introduction": {
+      "title": "Introduction",
+      "p1": "The Multiverse Creatures API is a public REST API designed to explore a multiverse of fantastic creatures and their habitats. This API is intended as an educational and testing tool, ideal for developers who want to practice consuming REST APIs, handling related resources, and building applications that work with structured data.",
+      "p2": "The API provides information about creatures from different habitats, each with unique characteristics such as rarity, size, temperament, and their relationship with the habitat they belong to. Data is organized in a simple and clear way, facilitating integration into learning projects or demos.",
+      "p3": "It requires no authentication and is designed to be easy to use, with intuitive endpoints and JSON responses. Perfect for frontend projects, integration testing, or as a base for more complex applications."
+    },
+    "baseUrl": {
+      "title": "Base URL",
+      "description": "All requests must be directed to the following base URL:"
+    },
+    "endpoints": {
+      "title": "Main Endpoints",
+      "description": "The API provides the following endpoints to access creatures and habitats:",
+      "creaturesList": "Lists all available creatures with their habitat information.",
+      "creatureDetail": "Gets the details of a specific creature by its ID.",
+      "habitatsList": "Lists all available habitats.",
+      "habitatDetail": "Gets the details of a specific habitat by its ID, including its creatures.",
+      "searchCreatures": "Advanced search for creatures with filters and sorting.",
+      "teamsList": "Lists all available teams with their creatures.",
+      "teamDetail": "Gets the details of a specific team by its ID, including its creatures and roles.",
+      "simulate": "Simulates an event like drought or plague and returns multiple impact steps in a timeline."
+    },
+    "teams": {
+      "title": "Teams",
+      "description": "Teams are predefined groups of creatures that work together. Each team has a name, an optional description, a focus, and a list of assigned creatures with specific roles.",
+      "useCase": "Teams are useful for game prototypes, deck systems, adventure parties, or any application that needs to group creatures into functional sets. Each creature in a team can have a role (scout, tank, support, dps, etc.) that defines its function within the team."
+    },
+    "advancedSearch": {
+      "title": "Advanced Search",
+      "description": "The GET /search/creatures endpoint allows you to perform advanced searches for creatures with multiple optional filters. All parameters are optional and can be combined to refine results. It also supports sorting and pagination.",
+      "parameters": {
+        "title": "Search parameters",
+        "q": "Partial search by name (case-insensitive)",
+        "rarity": "Comma-separated list: common,rare,legendary",
+        "size": "Filter by size: tiny, small, medium, large",
+        "diet": "Filter by diet: herbivore, carnivore, omnivore",
+        "habitatSlug": "Filter by habitat slug, e.g.: forest-aurora",
+        "sortBy": "Sort by: name, rarity, basePopulation",
+        "order": "Order: asc (ascending) or desc (descending)",
+        "page": "Page number (default: 1)",
+        "pageSize": "Page size (default: 10, max: 50)"
+      },
+      "examples": {
+        "title": "Usage examples",
+        "example1": "Search creatures by partial name:",
+        "example2": "Filter by rarity and habitat:",
+        "example3": "Filter, sort and paginate:"
+      }
+    },
+    "responseSchema": {
+      "title": "Response Schema",
+      "description": "Examples of JSON responses returned by each endpoint:",
+      "creaturesList": "GET /creatures",
+      "creatureDetail": "GET /creatures/:id",
+      "habitatsList": "GET /habitats",
+      "habitatDetail": "GET /habitats/:id",
+      "searchNote": "Note: The /search/creatures endpoint uses the same response schema as /creatures, but with filtered and sorted results according to search parameters."
+    },
+    "quickstart": {
+      "title": "Quickstart",
+      "description": "The API is available online and ready to use. You don't need to install or configure anything.",
+      "step1": {
+        "title": "Get the API base URL",
+        "description": "The API is publicly available at the following URL:"
+      },
+      "step2": {
+        "title": "Make your first request",
+        "description": "Test the API by making a GET request to any of the available endpoints. For example, to get all creatures:"
+      },
+      "step3": {
+        "title": "Explore the endpoints",
+        "description": "Use the interactive playground below or check the endpoint documentation to see all available options."
+      }
+    },
+    "commonErrors": {
+      "title": "Frequently Asked Questions",
+      "description": "Answers to common questions about using the API.",
+      "error1": {
+        "question": "Does the API require authentication?",
+        "solution": "No, the API is completely public and does not require authentication or API keys. You can make requests directly without any additional configuration."
+      },
+      "error2": {
+        "question": "Are there rate limiting restrictions?",
+        "solution": "The API is designed for educational and testing purposes. Please use the API responsibly and avoid making excessive requests that could affect server performance."
+      },
+      "error3": {
+        "question": "I'm getting CORS errors when making requests from the browser",
+        "solution": "The API is configured to allow requests from any origin. If you encounter CORS issues, verify that:",
+        "solutionList1": "You're using the correct API URL",
+        "solutionList2": "Your browser is not blocking requests",
+        "solutionList3": "There are no connectivity issues or the server is temporarily unavailable"
+      },
+      "error4": {
+        "question": "Playground shows 404 errors or \"Creature not found\"",
+        "solution": "Verify that you're using valid IDs. You can get the list of available creatures or habitats using the GET /creatures or GET /habitats endpoints to see the correct IDs."
+      },
+      "error5": {
+        "question": "Can I use this API in production?",
+        "solution": "This API is primarily designed for educational and testing purposes. It is not recommended for use in critical production applications, as there are no guarantees of availability or support."
+      }
+    },
+    "playground": {
+      "title": "Interactive Playground",
+      "description": "Test endpoints in real-time directly from here. Select an endpoint, adjust optional parameters, and execute the request to see the live response.",
+      "endpoint": "Endpoint",
+      "optionalParams": "Optional parameters",
+      "requiredParams": "Required parameters",
+      "searchHelp": "This endpoint is for advanced search. All filters are optional. You can combine them and also sort/paginate the results.",
+      "teamsHelp": "Teams are predefined groups of creatures. Use them to explore party or squad style data.",
+      "simulateHelp": "This endpoint returns a multi-step simulation timeline. Each step describes how the event impacts habitats and creatures over time.",
+      "rarity": "Rarity",
+      "habitatId": "Habitat ID",
+      "all": "All",
+      "runRequest": "Run Request",
+      "executing": "Executing...",
+      "url": "URL:",
+      "response": "Response",
+      "error": "Error",
+      "ensureBackend": "Test API endpoints in real-time directly from here."
+    },
+    "examples": {
+      "title": "Usage Examples",
+      "curl": {
+        "title": "Example with curl",
+        "description": "You can use curl from the terminal to make requests to the API:",
+        "getAllCreatures": "Get all creatures:",
+        "getCreatureById": "Get a creature by ID:",
+        "getAllHabitats": "Get all habitats:",
+        "getHabitatById": "Get a habitat by ID:",
+        "searchByName": "Search creatures by name:",
+        "searchByFilters": "Search with multiple filters:",
+        "searchWithSort": "Search with filters and sorting:"
+      },
+      "fetch": {
+        "title": "Example with fetch (JavaScript/TypeScript)",
+        "description": "Use fetch to consume the API from JavaScript or TypeScript:"
+      },
+      "python": {
+        "title": "Example with requests (Python)",
+        "description": "Use the requests library to consume the API from Python:"
+      }
+    }
+  }
+}
+

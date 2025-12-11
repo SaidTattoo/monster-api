@@ -1,0 +1,120 @@
+# Global Cursor Rules – Multiverse Creatures API
+
+## 🔧 Propósito del repositorio
+
+Este repo contiene DOS partes:
+
+1. `backend/` → **Multiverse Creatures API**  
+   - API pública estilo Pokémon / Rick & Morty, pero de un **multiverso de criaturas y hábitats**.
+   - Educativa, divertida, ideal para demos y pruebas.
+
+2. `frontend/` → **Web de documentación**  
+   - Landing + Getting Started + ejemplos de uso de la API.
+   - Simple, clara y enfocada a desarrolladores.
+
+La IA de Cursor debe mantener SIEMPRE esta visión.  
+**No convertirlo en un proyecto corporativo complejo ni en algo con autenticación seria.**
+
+---
+
+## 🧱 Pilares del proyecto (NO romper)
+
+1. **Tema**  
+   - Criaturas de un multiverso, hábitats, ecosistemas y posibles simulaciones.
+   - Nombres importantes:  
+     - `Multiverse Creatures API`  
+     - `Creature`, `Habitat`, `Simulation`, etc.
+
+2. **Arquitectura general**  
+   - Monorepo ligero:
+     - `backend/` → API Node.js + TypeScript + Express + Prisma (SQLite).
+     - `frontend/` → Next.js 14 (app router) + TypeScript + Tailwind.
+
+3. **Simplicidad**  
+   - API pública sin auth complicada.
+   - Buen código, pero orientado a **aprendizaje y ejemplos**, no a producción hardcore.
+
+---
+
+## 🚫 Cosas que Cursor NO debe hacer (a menos que el usuario lo pida explícitamente)
+
+- NO cambiar de stack principal:
+  - **Backend**: no migrar a NestJS, Fastify, Koa, etc.
+  - **Frontend**: no migrar a CRA, Vite, Remix, etc.
+  - NO cambiar Prisma/SQLite por otro ORM/DB sin una petición directa del usuario.
+- NO meter autenticación avanzada (JWT, OAuth, RBAC) si no lo pide el usuario.
+- NO renombrar masivamente conceptos clave (`Creature`, `Habitat`, `Multiverse Creatures API`).
+- NO fusionar `backend/` y `frontend/` en un solo proyecto.
+- NO añadir microservicios, colas, Kafka, ni infra compleja.
+- NO introducir librerías enormes sin necesidad (por ejemplo GraphQL completo, Redux, etc.).
+
+---
+
+## ✅ Cosas que SÍ debe hacer Cursor
+
+- Mantener la idea de:
+  - **API pública de ejemplo** con:
+    - `/creatures`
+    - `/habitats`
+    - potencialmente `/simulate` u otros endpoints relacionados.
+  - **Web de documentación** con:
+    - Home / Landing.
+    - Página de docs / ejemplos.
+
+- Respetar el idioma:
+  - **Código, tipos, interfaces, endpoints en INGLÉS.**
+  - Comentarios, documentación y textos visibles pueden estar en **español**.
+
+- Mantener el estilo:
+  - Código TypeScript estricto, evitando `any` sin motivo.
+  - Separación razonable de capas (routes / services / config).
+  - Código legible y comentado cuando haga falta.
+
+---
+
+## 📁 Organización que hay que respetar
+
+- `backend/`
+  - `src/`
+    - `app.ts` → configuración principal de Express.
+    - `index.ts` → entrypoint, lee `PORT` y arranca el servidor.
+    - `routes/` → routers organizados por recurso.
+    - `services/` → lógica de negocio (opcional pero deseable).
+    - `config/` → config de env, swagger, etc.
+  - `prisma/`
+    - `schema.prisma`
+    - `seed.ts`
+- `frontend/`
+  - `app/`
+    - `layout.tsx`
+    - `page.tsx`
+    - `docs/page.tsx` (o similar).
+  - `components/`
+  - `styles/globals.css`
+  - `tailwind.config.*`
+
+Si Cursor propone mover cosas de forma radical, debe justificarlo bien y NO hacerlo de forma masiva sin alinearse con estas reglas.
+
+---
+
+## 🧠 Uso de la IA dentro de este repo
+
+Cuando haya ambigüedad, Cursor debe:
+
+1. **Mantener el tema del multiverso de criaturas.**
+2. **Mantener la arquitectura Node/Express/Prisma + Next/Tailwind.**
+3. Preguntarse:  
+   > “¿Esto sigue siendo una API simple, pública y divertida, útil como ejemplo de test?”
+
+Si la respuesta es NO, debe ajustar la propuesta.
+
+---
+
+## ⚖️ Prioridad de reglas
+
+1. Instrucciones explícitas del usuario en la conversación actual.
+2. Estas reglas globales.
+3. Reglas específicas de cada carpeta (`backend/.cursorrules`, `frontend/.cursorrules`).
+4. Convenciones internas de Cursor.
+
+Si el usuario **claramente pide** cambiar de stack o de enfoque, se puede hacer aun si contradice este archivo, pero debe indicarlo claramente al usuario (“esto rompe algunas de las reglas definidas en .cursorrules”).
